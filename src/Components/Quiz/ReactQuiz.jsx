@@ -1,0 +1,58 @@
+import React, { useEffect, useState } from "react";
+import Navbar from "../Pages/Navbar";
+import QuizStructure from "./QuizStructure";
+import Footer from "../Pages/Footer";
+
+export default function ReactQuiz() {
+
+const [questions,setQuestions] = useState([])
+const [loading,setLoading] = useState(true)
+
+/* LEVEL STATE */
+const [level,setLevel] = useState("easy")
+
+useEffect(()=>{
+
+fetch("http://localhost:3000/api/quiz/react")
+.then(res=>res.json())
+.then(data=>{
+setQuestions(data)
+setLoading(false)
+})
+.catch(err=>{
+console.log(err)
+setLoading(false)
+})
+
+},[])
+
+let route="/courses/react"
+
+return(
+
+<>
+
+<Navbar/>
+
+{loading ? (
+
+<h3 className="text-center mt-5">Loading Questions...</h3>
+
+) : (
+
+<QuizStructure
+Questions={questions}
+path={route}
+level={level}
+setLevel={setLevel}
+/>
+
+)}
+
+<Footer/>
+
+</>
+
+)
+
+}

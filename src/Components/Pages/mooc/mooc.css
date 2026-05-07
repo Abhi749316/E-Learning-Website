@@ -1,0 +1,94 @@
+.mooc-container{
+display:flex;
+height:100vh;
+font-family:Arial;
+}
+
+/* COMMON CARD */
+
+.exam-card{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.exam-card h1{
+font-size:60px;
+margin-bottom:30px;
+}
+
+/* LIST */
+
+.exam-card ul{
+list-style:none;
+padding:0;
+margin-bottom:40px;
+}
+
+.exam-card ul li{
+font-size:20px;
+margin:10px 0;
+}
+
+/* BUTTON */
+
+.exam-card button{
+padding:18px 40px;
+font-size:22px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+/* JEE SIDE */
+
+.jee{
+background:linear-gradient(180deg,#a8c6f3,#1976d2);
+}
+
+.jee button{
+background:#00c853;
+color:white;
+}
+
+.jee button:hover{
+background:#00e676;
+transform:scale(1.05);
+}
+
+/* NEET SIDE */
+
+.neet{
+background:linear-gradient(180deg,#aef5b2,#43a047);
+}
+
+.neet button{
+background:#ff6f00;
+color:white;
+}
+
+.neet button:hover{
+background:#ff9100;
+transform:scale(1.05);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.mooc-container{
+flex-direction:column;
+}
+
+.exam-card h1{
+font-size:40px;
+}
+
+}
